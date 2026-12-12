@@ -13,10 +13,12 @@ const tryAgainButton = document.getElementById("tryAgainButton");
 tryAgainButton.addEventListener("click", showGame);
 
 const passwordInput = document.getElementById("passwordInput");
-passwordInput.addEventListener("keypress", handleEnterPasserord);
+passwordInput.addEventListener("keypress", handleEnterPassword);
 
 const instructionLabel = document.getElementById("instructionLabel");
- 
+
+var attempts = 3;
+
 // Hide a given element
 function hide(element) {
   element.style.display = "none";
@@ -28,22 +30,33 @@ function show(element) {
 }
 
 function showGame() {
-  // You can use this function to dispaly the Game view
+  hide(wonView);
+  hide(lostView);
+  show(passwordView);
 }
 
 function showWin() {
-  // You can use this function to dispaly the Win View
-}
-function showLost() {
-    // You can use this function to dispaly the Lost View
- 
+  hide(passwordView);
+  show(wonView);
 }
 
- 
+function showLost() {
+  hide(passwordView);
+  show(lostView);
+  attempts = 3;
+  instructionLabel.textContent = "Enter your code (You can try 3 times only !)";
+}
+
+function handleEnterPassword(event) {
+  if (event.key === "enter") handleCheck();
+}
+
 function handleCheck() {
-     // Manage your logic when the button is pressed
+  if (passwordInput.value != SECRET_CODE) attempts--;
+  else {showWin(); return;}
+  if (attempts > 1) instructionLabel.textContent = "Enter your code (You can try " + attempts + " times only !)";
+  if (attempts === 1) instructionLabel.textContent = "Enter your code (You can try more one time only!!!)";
+  if (attempts === 0) showLost();
 }
 
 // MAIN   ---------------------------------------------------------
-
- 
